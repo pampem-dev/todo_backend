@@ -7,5 +7,14 @@ healthcheckPath = "/"
 healthcheckTimeout = 100
 restartPolicyType = "ON_FAILURE"
 
+[phases.setup]
+nixPkgs = ["python311", "gcc", "mariadb"]
+
+[phases.install]
+cmds = [
+  "pip install --upgrade pip",
+  "pip install -r requirements.txt"
+]
+
 [[services]]
 name = "web"
